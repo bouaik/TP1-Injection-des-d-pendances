@@ -141,7 +141,7 @@ public class MyAnnotationConfigApplicationContext extends MyAbstractApplicationC
 
             Class<?> clazz = instance.getClass();
 
-            // 1. Direct Field (attribute) injection
+
             Class<?> current = clazz;
             while (current != null) {
                 for (Field field : current.getDeclaredFields()) {
@@ -160,7 +160,7 @@ public class MyAnnotationConfigApplicationContext extends MyAbstractApplicationC
                 current = current.getSuperclass();
             }
 
-            // 2. Method/Setter injection
+
             for (Method method : clazz.getMethods()) {
                 if (method.isAnnotationPresent(MyAutowired.class)) {
                     Class<?>[] paramTypes = method.getParameterTypes();

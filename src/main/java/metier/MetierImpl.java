@@ -12,11 +12,11 @@ public class MetierImpl implements IMetier {
     @Qualifier("dao")
     private IDao dao;
 
-    // Default constructor required for reflection and serialization/frameworks
+
     public MetierImpl() {
     }
 
-    // Constructor with parameters for dependency injection
+
     public MetierImpl(IDao dao) {
         this.dao = dao;
     }
@@ -31,7 +31,7 @@ public class MetierImpl implements IMetier {
         return res;
     }
 
-    // Setter for dependency injection (loose coupling)
+
     public void setDao(IDao dao) {
         this.dao = dao;
     }

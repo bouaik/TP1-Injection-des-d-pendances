@@ -3,7 +3,7 @@ package metier;
 import dao.IDao;
 
 public class MetierImplField implements IMetier {
-    private IDao dao; // No setter and no parameterized constructor
+    private IDao dao;
 
     @Override
     public double calcul() {

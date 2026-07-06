@@ -22,7 +22,7 @@ public abstract class MyAbstractApplicationContext implements MyApplicationConte
         return null;
     }
 
-    // Helper to convert String values to standard types
+
     protected Object convertType(String value, Class<?> targetType) {
         if (value == null) return null;
         if (targetType == String.class) return value;

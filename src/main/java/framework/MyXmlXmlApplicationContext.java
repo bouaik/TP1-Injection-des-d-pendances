@@ -32,16 +32,16 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
     private void loadDefinitions(String configPath) throws Exception {
         JAXBContext jaxbContext = JAXBContext.newInstance(BeansXml.class);
         Unmarshaller unmarshaller = jaxbContext.createUnmarshaller();
-        
+
         InputStream is = getClass().getClassLoader().getResourceAsStream(configPath);
         if (is == null) {
             is = new FileInputStream(configPath);
         }
-        
+
         BeansXml beansXml = (BeansXml) unmarshaller.unmarshal(is);
         for (BeanXml bean : beansXml.getBeans()) {
             if (bean.getId() == null || bean.getId().isEmpty()) {
-                // Generate default id if not specified
+
                 String[] parts = bean.getClassName().split("\\.");
                 String simpleName = parts[parts.length - 1];
                 String id = simpleName.substring(0, 1).toLowerCase() + simpleName.substring(1);
@@ -72,16 +72,16 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
 
         Object beanInstance;
         if (constructorArgs == null || constructorArgs.isEmpty()) {
-            // Instantiate with default constructor
+
             Constructor<?> constructor = clazz.getDeclaredConstructor();
             constructor.setAccessible(true);
             beanInstance = constructor.newInstance();
         } else {
-            // Constructor injection
+
             int argCount = constructorArgs.size();
             Object[] resolvedArgs = new Object[argCount];
 
-            // Resolve argument references/values recursively
+
             for (int i = 0; i < argCount; i++) {
                 ConstructorArgXml arg = constructorArgs.get(i);
                 if (arg.getRef() != null) {
@@ -91,7 +91,7 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
                 }
             }
 
-            // Find matching constructor
+
             Constructor<?> matchingConstructor = null;
             Object[] finalArgs = null;
 
@@ -104,7 +104,7 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
                     for (int j = 0; j < argCount; j++) {
                         Object resolved = resolvedArgs[j];
                         if (resolved instanceof String && constructorArgs.get(j).getRef() == null) {
-                            // Convert String value to match constructor argument type
+
                             try {
                                 tempArgs[j] = convertType((String) resolved, paramTypes[j]);
                             } catch (Exception e) {
@@ -112,7 +112,7 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
                                 break;
                             }
                         } else {
-                            // Check compatibility of injected bean
+
                             if (resolved != null && !isAssignable(paramTypes[j], resolved.getClass())) {
                                 match = false;
                                 break;
@@ -164,7 +164,7 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
                 valueToInject = prop.getValue();
             }
 
-            // 1. Try Setter method first
+
             String setterName = "set" + name.substring(0, 1).toUpperCase() + name.substring(1);
             Method setterMethod = null;
 
@@ -182,7 +182,7 @@ public class MyXmlXmlApplicationContext extends MyAbstractApplicationContext {
                 }
                 setterMethod.invoke(beanInstance, valueToInject);
             } else {
-                // 2. Direct Field access if no setter method is found
+
                 Field field = getDeclaredField(clazz, name);
                 if (field != null) {
                     field.setAccessible(true);

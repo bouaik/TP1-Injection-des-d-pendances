@@ -7,7 +7,7 @@ import framework.annotations.MyQualifier;
 
 @MyComponent("myMetierField")
 public class MyAnnotatedMetierField implements IMetier {
-    
+
     @MyAutowired
     @MyQualifier("myDao")
     private IDao dao;
