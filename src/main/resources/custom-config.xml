@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<beans>
+    <!-- Base DAO with default constructor -->
+    <bean id="dao" class="dao.DaoImpl"/>
+
+    <!-- Custom DAO using constructor value injection -->
+    <bean id="daoCustom" class="dao.DaoImplCustom">
+        <constructor-arg value="50.0"/>
+    </bean>
+
+    <!-- Metier using setter injection -->
+    <bean id="metierSetter" class="metier.MetierImpl">
+        <property name="dao" ref="daoCustom"/>
+    </bean>
+
+    <!-- Metier using constructor injection -->
+    <bean id="metierConstructor" class="metier.MetierImplConstructor">
+        <constructor-arg ref="dao"/>
+    </bean>
+
+    <!-- Metier using direct field injection (no setter exists) -->
+    <bean id="metierField" class="metier.MetierImplField">
+        <property name="dao" ref="daoCustom"/>
+    </bean>
+</beans>
